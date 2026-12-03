@@ -1,0 +1,7 @@
+file: /var/tmp/samsung-ark-gen2/extract/zip/T-OSCPCWWC-0080/image/upgrade_OSU.msd
+header: T-OSCPCWWC-0080 off=0xea size=4088
+prologue (8 bytes): 5f89ba57dd269978  salt: c98f89ce5052b56e  ciphertext: 4064 bytes
+
+candidates: 22
+
+result: 0 matching key(s): []

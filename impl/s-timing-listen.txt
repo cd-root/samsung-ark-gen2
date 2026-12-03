@@ -1,0 +1,19 @@
+# s-timing-listen v1 (E1 READ-ONLY managed TVService ISignalSubscriber 90s listen probe).
+# Purpose: subscribe Profile.Main subs 0..3 to SignalTypes 26,28,29,66,73,82,128,190 for 90s
+# while owner switches PC1 timing only (3840x1080@120 -> 1920x1080@60 at ~T+15s, back at ~T+55s),
+# recording timestamped callback deliveries and SignalData fields, then unsubscribing cleanly.
+# Budget: runner per-command timeout is 150s; tight curl timeouts (connect 5s, max 15s each) +
+# 90s listen + setup/teardown fit comfortably inside 150s.
+# Strictly read-only: zero mounts, zero /usr or /opt writes, zero systemctl, zero vconftool
+# writes, and TvsTimingProbe.dll is compiled GET/SUBSCRIBE-ONLY (zero Set*/CreateZoom*/Delete* in IL).
+# Pinned artifacts served from impl/g4/timing-probe/out on 192.0.2.20:8734 (close server right after;
+# never run simultaneously with impl/ JSON or impl/g4/probe/ servers):
+#   TvsTimingProbe.dll                af01f5fe3e578405927b1dc023d2e81e85e9a0d22a5a1e5449acdf250b57efca
+#   TvsTimingProbe.runtimeconfig.json 8ebf1afc4a8bfef5f6a7995da4e039ba5be15d2700e72c19dc308c7a21c01271
+# Temp dir cleanup policy: /tmp/ark-timing.XXXXXXXX is removed ONLY on the Cmd0 success path
+# after BOTH LISTEN_READY and TIMING_DONE are verified (guarded by exact /tmp/ark-timing.* prefix check),
+# leaving the temp dir intact on any failure for forensics.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Gate marker: 0:TIMING_LISTEN_OK (Cmd1 is fail-soft context stamp + read-only D-Bus Introspect ending with CONTEXT_DONE).
+D=$(mktemp -d /tmp/ark-timing.XXXXXXXX) && test -n "$D" && curl --connect-timeout 5 --max-time 15 -fsS -o "$D/TvsTimingProbe.dll" http://192.0.2.20:8734/TvsTimingProbe.dll && curl --connect-timeout 5 --max-time 15 -fsS -o "$D/TvsTimingProbe.runtimeconfig.json" http://192.0.2.20:8734/TvsTimingProbe.runtimeconfig.json && test "$(sha256sum "$D/TvsTimingProbe.dll" | cut -d' ' -f1)" = "af01f5fe3e578405927b1dc023d2e81e85e9a0d22a5a1e5449acdf250b57efca" && test "$(sha256sum "$D/TvsTimingProbe.runtimeconfig.json" | cut -d' ' -f1)" = "8ebf1afc4a8bfef5f6a7995da4e039ba5be15d2700e72c19dc308c7a21c01271" && { /usr/bin/dotnet "$D/TvsTimingProbe.dll" listen 90 >"$D/out.txt" 2>&1; RC=$?; echo "PROBE_DIR=$D PROBE_RC=$RC"; head -n 250 "$D/out.txt" | cut -c1-500; LINES=$(wc -l < "$D/out.txt" | tr -d ' '); echo "PROBE_LINES=$LINES"; if [ "$LINES" -gt 250 ]; then echo "--- TAIL ---"; tail -n 30 "$D/out.txt" | cut -c1-500; fi; test "$RC" -eq 0 && grep -q '^LISTEN_READY ' "$D/out.txt" && grep -q '^TIMING_DONE$' "$D/out.txt"; } && case "$D" in /tmp/ark-timing.*) rm -rf -- "$D" ;; *) exit 1 ;; esac && echo TIMING_LISTEN_OK
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; for k in memory/avoc/real_gamemode memory/multiscreen/current_configuration memory/multiscreen/info memory/multiscreen/topapplist db/multicontrol/enable; do vconftool get "$k" 2>&1 | cut -c1-600; done; echo "--- DBUS_INTROSPECT ---"; (dbus-send --system --print-reply --reply-timeout=5000 --dest=org.tizen.system.storage /Org/Tizen/System/Storage/Block/Manager org.freedesktop.DBus.Introspectable.Introspect 2>&1 || true) | head -n 120 | cut -c1-500; echo CONTEXT_DONE

@@ -1,0 +1,233 @@
+{
+  "name": "ark-dual-pc-stacked-and-pip",
+  "armed": false,
+  "sources": ["DisplayPort", "HDMI2"],
+  "debounce_ms": 1500,
+  "no_signal_debounce_ms": 4000,
+  "manual_override_cooldown_ms": 30000,
+  "respect_active_control_mode": true,
+  "respect_popup_or_osd": true,
+  "max_transitions_per_minute": 8,
+  "max_consecutive_errors": 3,
+  "saved_preview_index": 1,
+  "saved_preview_name": "ArkMicroagentManaged",
+  "rules": [
+    {
+      "id": "pc1_only_active_promote_single",
+      "priority": 10,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": [
+            "standard_16_9_4k",
+            "standard_16_9",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half",
+            "ultrawide_21_9",
+            "bios_or_boot"
+          ]
+        },
+        "HDMI2": {
+          "aspect_classes": ["no_signal"]
+        }
+      },
+      "target": {
+        "mode": "single_input",
+        "layout_id": "",
+        "slots": [],
+        "single_input_source": "DisplayPort",
+        "focus_screen": "",
+        "kvm_usb_policy": "explicit:DisplayPort",
+        "preserve_boot_kvm": true,
+        "notes": "PC2 asleep/disconnected: exit Multi View so PC1 gets native 3840x2160@165Hz / GameBar 32:9 fill without PBP clamp."
+      }
+    },
+    {
+      "id": "pc2_only_active_promote_single",
+      "priority": 11,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": ["no_signal"]
+        },
+        "HDMI2": {
+          "aspect_classes": [
+            "standard_16_9_4k",
+            "standard_16_9",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half",
+            "ultrawide_21_9",
+            "bios_or_boot"
+          ]
+        }
+      },
+      "target": {
+        "mode": "single_input",
+        "layout_id": "",
+        "slots": [],
+        "single_input_source": "HDMI2",
+        "focus_screen": "",
+        "kvm_usb_policy": "explicit:HDMI2",
+        "preserve_boot_kvm": true,
+        "notes": "PC1 asleep/disconnected: exit Multi View to native HDMI2."
+      }
+    },
+    {
+      "id": "bios_safe_keep_both_visible_dp_boot",
+      "priority": 20,
+      "when": {
+        "DisplayPort": { "aspect_classes": ["bios_or_boot"] },
+        "HDMI2": {
+          "aspect_classes": [
+            "standard_16_9",
+            "standard_16_9_4k",
+            "ultrawide_21_9",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half",
+            "bios_or_boot"
+          ]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_DEFAULT_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen1",
+        "kvm_usb_policy": "explicit:DisplayPort",
+        "preserve_boot_kvm": true,
+        "notes": "BIOS/login fail-safe: keep booting PC1 clearly visible in Screen1 with keyboard/USB attached."
+      }
+    },
+    {
+      "id": "bios_safe_keep_both_visible_hdmi2_boot",
+      "priority": 21,
+      "when": {
+        "HDMI2": { "aspect_classes": ["bios_or_boot"] },
+        "DisplayPort": {
+          "aspect_classes": [
+            "standard_16_9",
+            "standard_16_9_4k",
+            "ultrawide_21_9",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half"
+          ]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_DEFAULT_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen2",
+        "kvm_usb_policy": "explicit:HDMI2",
+        "preserve_boot_kvm": true,
+        "notes": "BIOS/login fail-safe: keep booting PC2 visible in Screen2 and keep/route USB to PC2 for BitLocker/BIOS."
+      }
+    },
+    {
+      "id": "dual_ultrawide_stacked_top_bottom",
+      "priority": 30,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": ["ultrawide_32_9", "ultrawide_32_9_half", "ultrawide_21_9"]
+        },
+        "HDMI2": {
+          "aspect_classes": ["ultrawide_32_9", "ultrawide_32_9_half", "ultrawide_21_9"]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_DEFAULT_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "keep",
+        "kvm_usb_policy": "keep",
+        "notes": "With MVLayout2Screen.stacked.json bind-mounted, L_Screen2_DEFAULT_LL maps Screen1=top(240x68), Screen2=bottom(240x67). Scaler remains 16:9-clamped until Problem (c) is solved."
+      }
+    },
+    {
+      "id": "pc1_ultrawide_top_pc2_16_9_bottom",
+      "priority": 35,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": ["ultrawide_32_9", "ultrawide_32_9_half", "ultrawide_21_9"]
+        },
+        "HDMI2": {
+          "aspect_classes": ["standard_16_9", "standard_16_9_4k"]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_DEFAULT_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen1",
+        "kvm_usb_policy": "follow_focus",
+        "notes": "Place ultrawide PC1 in top slot and 16:9 PC2 in bottom slot."
+      }
+    },
+    {
+      "id": "pc2_ultrawide_promote_top_slot",
+      "priority": 36,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": ["standard_16_9", "standard_16_9_4k"]
+        },
+        "HDMI2": {
+          "aspect_classes": ["ultrawide_32_9", "ultrawide_32_9_half", "ultrawide_21_9"]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_DEFAULT_LL",
+        "slots": ["HDMI2", "DisplayPort"],
+        "focus_screen": "Screen1",
+        "kvm_usb_policy": "follow_focus",
+        "notes": "Swap ultrawide PC2 into primary Screen1 slot and follow KVM focus."
+      }
+    },
+    {
+      "id": "pc1_4k_pip_pc2_1080p_inset",
+      "priority": 40,
+      "when": {
+        "DisplayPort": { "aspect_classes": ["standard_16_9_4k"] },
+        "HDMI2": { "aspect_classes": ["standard_16_9"] }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_PIP_LS_TOPRIGHT_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen1",
+        "kvm_usb_policy": "follow_focus",
+        "notes": "PC1 at 3840x2160 gets full 240x135 canvas; PC2 at 1920x1080 sits in top-right PiP."
+      }
+    },
+    {
+      "id": "pc2_4k_pip_pc1_1080p_inset",
+      "priority": 41,
+      "when": {
+        "DisplayPort": { "aspect_classes": ["standard_16_9"] },
+        "HDMI2": { "aspect_classes": ["standard_16_9_4k"] }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_PIP_SL_TOPRIGHT_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen2",
+        "kvm_usb_policy": "follow_focus",
+        "notes": "PC2 at 3840x2160 gets full 240x135 canvas; PC1 at 1920x1080 sits in top-right PiP."
+      }
+    },
+    {
+      "id": "dual_16_9_default_split",
+      "priority": 50,
+      "when": {
+        "DisplayPort": { "aspect_classes": ["standard_16_9", "standard_16_9_4k"] },
+        "HDMI2": { "aspect_classes": ["standard_16_9", "standard_16_9_4k"] }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_LS_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen1",
+        "kvm_usb_policy": "follow_focus",
+        "notes": "Both 16:9 -> asymmetric Large/Small favoring PC1 (Screen1 160x90, Screen2 80x45)."
+      }
+    }
+  ]
+}

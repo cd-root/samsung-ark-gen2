@@ -1,0 +1,142 @@
+{
+  "name": "ark-stock-only-no-overlay",
+  "armed": false,
+  "sources": ["DisplayPort", "HDMI2"],
+  "debounce_ms": 1500,
+  "no_signal_debounce_ms": 4000,
+  "manual_override_cooldown_ms": 30000,
+  "respect_active_control_mode": true,
+  "respect_popup_or_osd": true,
+  "max_transitions_per_minute": 8,
+  "max_consecutive_errors": 3,
+  "saved_preview_index": 1,
+  "saved_preview_name": "ArkMicroagentStock",
+  "rules": [
+    {
+      "id": "stock_pc1_only_single_view",
+      "priority": 10,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": [
+            "standard_16_9_4k",
+            "standard_16_9",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half",
+            "ultrawide_21_9",
+            "bios_or_boot"
+          ]
+        },
+        "HDMI2": { "aspect_classes": ["no_signal"] }
+      },
+      "target": {
+        "mode": "single_input",
+        "layout_id": "",
+        "slots": [],
+        "single_input_source": "DisplayPort",
+        "focus_screen": "",
+        "kvm_usb_policy": "explicit:DisplayPort",
+        "preserve_boot_kvm": true
+      }
+    },
+    {
+      "id": "stock_pc2_only_single_view",
+      "priority": 11,
+      "when": {
+        "DisplayPort": { "aspect_classes": ["no_signal"] },
+        "HDMI2": {
+          "aspect_classes": [
+            "standard_16_9_4k",
+            "standard_16_9",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half",
+            "ultrawide_21_9",
+            "bios_or_boot"
+          ]
+        }
+      },
+      "target": {
+        "mode": "single_input",
+        "layout_id": "",
+        "slots": [],
+        "single_input_source": "HDMI2",
+        "focus_screen": "",
+        "kvm_usb_policy": "explicit:HDMI2",
+        "preserve_boot_kvm": true
+      }
+    },
+    {
+      "id": "stock_pc1_large_pc2_small",
+      "priority": 30,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": ["standard_16_9_4k", "ultrawide_32_9", "ultrawide_21_9"]
+        },
+        "HDMI2": {
+          "aspect_classes": ["standard_16_9", "ultrawide_32_9_half", "bios_or_boot"]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_LS_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen1",
+        "kvm_usb_policy": "follow_focus",
+        "preserve_boot_kvm": true
+      }
+    },
+    {
+      "id": "stock_pc2_large_pc1_small",
+      "priority": 31,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": ["standard_16_9", "ultrawide_32_9_half"]
+        },
+        "HDMI2": {
+          "aspect_classes": ["standard_16_9_4k", "ultrawide_32_9", "ultrawide_21_9"]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_SL_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "Screen2",
+        "kvm_usb_policy": "follow_focus",
+        "preserve_boot_kvm": true
+      }
+    },
+    {
+      "id": "stock_equal_side_by_side",
+      "priority": 50,
+      "when": {
+        "DisplayPort": {
+          "aspect_classes": [
+            "standard_16_9",
+            "standard_16_9_4k",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half",
+            "ultrawide_21_9",
+            "bios_or_boot"
+          ]
+        },
+        "HDMI2": {
+          "aspect_classes": [
+            "standard_16_9",
+            "standard_16_9_4k",
+            "ultrawide_32_9",
+            "ultrawide_32_9_half",
+            "ultrawide_21_9",
+            "bios_or_boot"
+          ]
+        }
+      },
+      "target": {
+        "mode": "multiview",
+        "layout_id": "L_Screen2_DEFAULT_LL",
+        "slots": ["DisplayPort", "HDMI2"],
+        "focus_screen": "keep",
+        "kvm_usb_policy": "keep",
+        "preserve_boot_kvm": true
+      }
+    }
+  ]
+}

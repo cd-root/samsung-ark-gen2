@@ -1,0 +1,32 @@
+# s-transform-parent-on v1 (gated single compositor transform A/B mutator on sub1 parent tvvideosink-area)
+# Purpose: test whether widening sub1's parent surface tvvideosink-area (pid 240, 0x022f93c8 in
+# diag-win3-post-1) from clamped 1934x1088@953,0 to ~3830x1088@0,0 removes the right-side ~20%
+# desktop clip observed after transform-on-1 widened sub1 VD (0x0253afc8) alone.
+# Precondition: stacked dual-PC Multi View OPEN with VD transform from transform-on-1 STILL ACTIVE
+# (do NOT re-run s-transform-sub1-on.txt; sub1 parent tvvideosink-area is still 1934x1088@953,0).
+# WARNING - VIP COMPOSITOR PROCESS: enlightenment is a vip-process with ACTION_ON_FAILURE=reboot
+# (pull-02 etc/resourced/vip-process.d/enlightenment.conf). This session performs AT MOST ONE
+# bounded -transform call on sub1 tvvideosink-area ONLY (sub2 untouched). Never loop/retry in-session.
+# Reversible via impl/s-transform-parent-off.txt (enable=0, same transform id=1) or closing Multi View.
+# Usage confirmed in diag-win-1 Cmd 7 / diag-win3-post-1 Cmd 5:
+#   enlightenment_info -transform [windowID] [transform id] [enable] [x] [y] [scale_x(percent)] [scale_y(percent)] [degree] [background] [role(optional)]
+# Transform-arg rationale: sub1 tvvideosink-area has the exact same baseline rect (1934x1088@953,0)
+# as sub1 VD prior to transform-on-1. Applying the same proven args (<PARENT_WIN_ID> 1 1 -946 0 198 100 0 0):
+# transform id=1, enable=1, x=-946, y=0, scale_x=198% (1934*1.98=3829.32 -> 3830<=3840), scale_y=100%,
+# degree=0, background=0. Under the empirically verified pre-multiply T_vs*T_1 model (transform-on-1
+# landed VD at 3830x1088@0,0), expected post rect for parent tvvideosink-area is 3830x1088@0,0
+# (or 3829..3830x1088@0..7,0 under surface-origin post-multiply, staying within [0,3840]).
+# Scope: zero mounts, zero persistent disk/ISS writes, zero systemctl/app_launcher calls.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Cmd 0: fail-soft context stamp (real_gamemode + current_configuration + topapplist) -> CONTEXT_DONE.
+# Cmd 1: gated awk parse of fresh -topvwins EC list for unique tvvideosink-area row (pid==tvs-daemon,
+#        y==0, x in [945,961], w in [1926,1942], h in [1080,1096]); on mismatch echoes
+#        TRANSFORM_ABORT_NO_MATCH and exits 1 WITHOUT calling -transform; on match runs ONE -transform
+#        call (fail-soft after call).
+# Cmd 2: sleep 1 + post -topvwins + post -hwc_wins + post -subsurface (fail-soft).
+# Cmd 3: final marker TRANSFORM_PARENT_ON_DONE.
+# Markers: 0:CONTEXT_DONE 3:TRANSFORM_PARENT_ON_DONE.
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; vconftool get memory/avoc/real_gamemode 2>&1 | cut -c1-200; vconftool get memory/multiscreen/current_configuration 2>&1 | cut -c1-600; vconftool get memory/multiscreen/topapplist 2>&1 | cut -c1-600; echo CONTEXT_DONE; true
+TVSPID=$(pgrep -f 'tvs[-]daemon' 2>/dev/null | head -1); case "$TVSPID" in ""|*[!0-9]*) TVSPID=240 ;; esac; TW=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1); MATCH=$( { printf '%s' "$TW"; echo; } | awk -v tvspid="$TVSPID" '/EC list/{ec=1; next} ec && $NF=="tvvideosink-area" { if($4!=tvspid || $2 !~ /^0x[0-9a-fA-F]+$/) next; if($5=="O") { ws=$6; hs=$7; xs=$8; ys=$9 } else { ws=$5; hs=$6; xs=$7; ys=$8 } if(ws !~ /^[0-9]+$/ || hs !~ /^[0-9]+$/ || xs !~ /^-?[0-9]+$/ || ys !~ /^-?[0-9]+$/) next; w=ws+0; h=hs+0; x=xs+0; y=ys+0; if(y==0 && x>=945 && x<=961 && w>=1926 && w<=1942 && h>=1080 && h<=1096) { n++; id=$2; rect=w "x" h "@" x "," y; pid=$4 } } END { if(n==1) print id, rect, pid }' ); if test -z "$MATCH"; then echo "TRANSFORM_ABORT_NO_MATCH"; exit 1; fi; set -f; set -- $MATCH; set +f; PARENT_WIN_ID=$1; PARENT_RECT=$2; PARENT_PID=$3; echo "PARENT_WIN_ID=$PARENT_WIN_ID PRE_RECT=$PARENT_RECT PID=$PARENT_PID"; echo "CALLING: enlightenment_info -transform $PARENT_WIN_ID 1 1 -946 0 198 100 0 0"; OUT=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -transform "$PARENT_WIN_ID" 1 1 -946 0 198 100 0 0 2>&1); RC=$?; echo "TRANSFORM_RC=$RC"; { printf '%s' "$OUT"; echo; } | head -40 | cut -c1-240; true
+sleep 1; echo "=== POST_TOPVWINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1 | head -160 | cut -c1-260; echo "=== POST_HWC_WINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -hwc_wins 2>&1 | head -120 | cut -c1-260; echo "=== POST_SUBSURFACE_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -subsurface 2>&1 | head -60 | cut -c1-260; true
+echo TRANSFORM_PARENT_ON_DONE

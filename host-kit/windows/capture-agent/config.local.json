@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "poll_interval_ms": 500,
+    "debounce_samples": 2,
+    "debounce_ms": 600,
+    "cooldown_ms": 1500,
+    "position_tolerance_px": 4,
+    "missing_window_backoff_ms": 1000,
+    "missing_window_max_backoff_ms": 10000,
+    "hot_reload": true,
+    "reload_check_interval_ms": 2000,
+    "restore_on_exit": false,
+    "pid_file": "logs/capture-agent.pid",
+    "skip_when_minimized": true,
+    "skip_when_user_dragging": true,
+    "user_drag_cooldown_ms": 5000,
+    "hung_window_timeout_ms": 250,
+    "dry_run": false
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/capture-agent.log",
+    "max_bytes": 5242880,
+    "backup_count": 3,
+    "json_format": false,
+    "console": true
+  },
+  "monitors": {
+    "primary": {
+      "selector": "primary",
+      "fallback_to_primary": true
+    },
+    "ark": {
+      "selector": "resolution",
+      "width": 3840,
+      "height": 2160,
+      "tolerance_px": 0,
+      "fallback_to_primary": true
+    }
+  },
+  "capture_device": {
+    "enabled": true,
+    "friendly_name_patterns": [
+      "Elgato.*4K\\s*Pro",
+      "Game\\s*Capture\\s*4K\\s*Pro",
+      "Elgato.*Game\\s*Capture"
+    ],
+    "exclude_name_patterns": [
+      "OBS\\s*Virtual\\s*Camera"
+    ],
+    "warn_if_absent": true
+  },
+  "windows": {
+    "primary": {
+      "process_name": "obs64.exe",
+      "title_regex": "(?:Windowed\\s+Projector\\s*\\((?:Source|Preview)\\).*|Ark\\s+Capture.*)",
+      "exclude_title_regex": "^OBS\\s+\\d",
+      "visible_only": true,
+      "include_minimized": true,
+      "on_multiple": "fail_closed",
+      "required": true
+    },
+    "companion_pc": {
+      "title_contains": "Host Workspace",
+      "visible_only": true,
+      "include_minimized": true,
+      "on_multiple": "fail_closed",
+      "required": false
+    }
+  },
+  "probe": {
+    "type": "chain",
+    "stop_on_no_signal": true,
+    "probes": [
+      {
+        "type": "json_file",
+        "path": "telemetry/capture-state.json",
+        "width_key": "width",
+        "height_key": "height",
+        "refresh_key": "refresh_hz",
+        "resolution_key": "resolution",
+        "status_key": "status",
+        "max_age_ms": 5000
+      },
+      {
+        "type": "log_tail",
+        "path": "%APPDATA%/obs-studio/logs/*.txt",
+        "patterns": [
+          "video\\s+device:.*?(?P<width>\\d{3,5})\\s*[xX×]\\s*(?P<height>\\d{3,5})(?:.*?(?P<refresh>\\d{2,3}(?:\\.\\d{1,3})?)\\s*(?:fps|hz))?",
+          "(?:resolution|format|video\\s+settings).*?(?P<width>\\d{3,5})\\s*[xX×]\\s*(?P<height>\\d{3,5})(?:.*?(?P<refresh>\\d{2,3}(?:\\.\\d{1,3})?)\\s*(?:fps|hz))?"
+        ],
+        "no_signal_patterns": [
+          "\\b(?:no\\s*signal|signal\\s*lost|video\\s*capture\\s*device\\s*disconnected)\\b"
+        ],
+        "max_bytes": 65536
+      },
+      {
+        "type": "window_title",
+        "window": "primary"
+      },
+      {
+        "type": "window_client",
+        "window": "primary",
+        "use_visible_rect_fallback": true,
+        "ignore_after_agent_move_ms": 2500,
+        "self_move_tolerance_px": 8,
+        "min_width": 320,
+        "min_height": 180
+      }
+    ]
+  },
+  "slots": {
+    "top_ultrawide": {
+      "monitor": "ark",
+      "area": "bounds",
+      "units": "pixels",
+      "x": 0,
+      "y": 0,
+      "width": 3840,
+      "height": 1080,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "top-center",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "bottom_ultrawide": {
+      "monitor": "ark",
+      "area": "bounds",
+      "units": "pixels",
+      "x": 0,
+      "y": 1080,
+      "width": 3840,
+      "height": 1080,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "bottom-center",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "top_companion": {
+      "monitor": "ark",
+      "area": "work_area",
+      "units": "normalized",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 0.5,
+      "aspect_mode": "stretch",
+      "align": "top-center",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "bottom_companion": {
+      "monitor": "ark",
+      "area": "work_area",
+      "units": "normalized",
+      "x": 0.0,
+      "y": 0.5,
+      "width": 1.0,
+      "height": 0.5,
+      "aspect_mode": "stretch",
+      "align": "bottom-center",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "top_left_quadrant": {
+      "monitor": "ark",
+      "area": "bounds",
+      "units": "pixels",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "top-left",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "top_right_quadrant": {
+      "monitor": "ark",
+      "area": "bounds",
+      "units": "pixels",
+      "x": 1920,
+      "y": 0,
+      "width": 1920,
+      "height": 1080,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "top-right",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "bottom_left_quadrant": {
+      "monitor": "ark",
+      "area": "bounds",
+      "units": "pixels",
+      "x": 0,
+      "y": 1080,
+      "width": 1920,
+      "height": 1080,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "bottom-left",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "bottom_right_quadrant": {
+      "monitor": "ark",
+      "area": "bounds",
+      "units": "pixels",
+      "x": 1920,
+      "y": 1080,
+      "width": 1920,
+      "height": 1080,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "bottom-right",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "full_ark": {
+      "monitor": "ark",
+      "area": "bounds",
+      "units": "pixels",
+      "x": 0,
+      "y": 0,
+      "width": 3840,
+      "height": 2160,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "center",
+      "snap_px": 8,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "pip_bottom_right": {
+      "monitor": "ark",
+      "area": "work_area",
+      "units": "pixels",
+      "x": 2540,
+      "y": 1372,
+      "width": 1280,
+      "height": 720,
+      "monitor_relative": true,
+      "aspect_mode": "fit",
+      "align": "bottom-right",
+      "snap_px": 0,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": true,
+      "restore_if_maximized": true
+    },
+    "pip_signal_lost": {
+      "monitor": "ark",
+      "area": "work_area",
+      "units": "pixels",
+      "x": 2860,
+      "y": 1552,
+      "width": 960,
+      "height": 540,
+      "monitor_relative": true,
+      "aspect_mode": "stretch",
+      "align": "bottom-right",
+      "snap_px": 0,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    },
+    "fallback_center": {
+      "monitor": "ark",
+      "area": "work_area",
+      "units": "normalized",
+      "x": 0.1,
+      "y": 0.1,
+      "width": 0.8,
+      "height": 0.8,
+      "aspect_mode": "fit",
+      "align": "center",
+      "snap_px": 0,
+      "clamp": "display",
+      "frame_compensation": "dwm",
+      "topmost": false,
+      "restore_if_maximized": true
+    }
+  },
+  "rules": [
+    {
+      "name": "ark_3840x1080_top_ultrawide",
+      "priority": 200,
+      "match": {
+        "exact": ["3840x1080"]
+      },
+      "slot": "top_ultrawide",
+      "aspect_mode": "fit",
+      "companions": {
+        "companion_pc": "bottom_companion"
+      }
+    },
+    {
+      "name": "ark_2560x1080_ultrawide_top",
+      "priority": 190,
+      "match": {
+        "exact": ["2560x1080"]
+      },
+      "slot": "top_ultrawide",
+      "aspect_mode": "fit",
+      "align": "top-center",
+      "companions": {
+        "companion_pc": "bottom_companion"
+      }
+    },
+    {
+      "name": "ark_1920x540_half_ultrawide_bottom",
+      "priority": 185,
+      "match": {
+        "exact": ["1920x540"]
+      },
+      "slot": "bottom_ultrawide",
+      "aspect_mode": "fit",
+      "align": "bottom-center",
+      "companions": {
+        "companion_pc": "top_companion"
+      }
+    },
+    {
+      "name": "ark_3840x2160_full_4k",
+      "priority": 180,
+      "match": {
+        "exact": ["3840x2160"]
+      },
+      "slot": "full_ark",
+      "aspect_mode": "fit"
+    },
+    {
+      "name": "ark_1920x1080_top_left_quadrant",
+      "priority": 170,
+      "match": {
+        "exact": ["1920x1080"]
+      },
+      "slot": "top_left_quadrant",
+      "aspect_mode": "fit",
+      "companions": {
+        "companion_pc": "bottom_companion"
+      }
+    },
+    {
+      "name": "ark_1280x720_pip",
+      "priority": 160,
+      "match": {
+        "exact": ["1280x720"]
+      },
+      "slot": "pip_bottom_right",
+      "aspect_mode": "fit",
+      "topmost": true
+    },
+    {
+      "name": "aspect_32_9_general",
+      "priority": 120,
+      "match": {
+        "aspect": "32:9",
+        "aspect_tolerance": 0.04
+      },
+      "slot": "top_ultrawide",
+      "aspect_mode": "fit",
+      "companions": {
+        "companion_pc": "bottom_companion"
+      }
+    },
+    {
+      "name": "aspect_21_9_general",
+      "priority": 110,
+      "match": {
+        "aspect": "21:9",
+        "aspect_tolerance": 0.05
+      },
+      "slot": "top_ultrawide",
+      "aspect_mode": "fit"
+    },
+    {
+      "name": "aspect_16_9_general",
+      "priority": 100,
+      "match": {
+        "aspect": "16:9",
+        "aspect_tolerance": 0.03,
+        "width_min": 1280
+      },
+      "slot": "top_left_quadrant",
+      "aspect_mode": "fit"
+    },
+    {
+      "name": "fallback_default",
+      "priority": 0,
+      "fallback": true,
+      "slot": "fallback_center"
+    }
+  ],
+  "signal_lost": {
+    "action": "hold",
+    "debounce_samples": 3,
+    "debounce_ms": 2000
+  }
+}

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>TvsTimingProbe</AssemblyName>
+    <RootNamespace>TvsTimingProbe</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <UseAppHost>false</UseAppHost>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RollForward>Major</RollForward>
+    <PathMap>$(MSBuildProjectDirectory)=/src/TvsTimingProbe</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Tizen.TV.Broadcast.TVService">
+      <HintPath>ref/Tizen.TV.Broadcast.TVService.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Tizen.TV.Multiview">
+      <HintPath>ref/Tizen.TV.Multiview.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

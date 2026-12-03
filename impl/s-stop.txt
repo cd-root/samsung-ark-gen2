@@ -1,0 +1,11 @@
+# s-stop v7 (shared by restart + revert) - stop supervisor FIRST, then terminate app.
+# Polls classified (pgrep rc 0=present, 1=absent, else abort) including inside the
+# wait loop. TERM_RC and the launcher registry reading are recorded EVIDENCE: the
+# stopped-state string of app_launcher -r is UNVERIFIED on this device, so the gate
+# is unit-inactive (exact case) + exact-rc1 process absence, re-asserted at the end;
+# a launcher reading of exactly "result: running" still fails the gate.
+# Recovery-safe if the app is already dead. Timeout = UNKNOWN state, never retry.
+# DO NOT RUN except via impl/run_gate.sh after panel APPROVE.
+date; cat /proc/uptime; OLD=$(pgrep -f 'bin/MultiScreen[.]dll' | head -1); echo OLD=$OLD; if test -n "$OLD"; then echo OLDTICKS=$(awk '{i=index($0,") "); s=substr($0,i+2); split(s,a," "); print a[20]}' /proc/$OLD/stat); ps -o pid,lstart,uid,cmd -p $OLD | cut -c1-160; fi; cat /proc/sys/kernel/random/boot_id; systemctl is-active com.samsung.tv.multiscreen.service; true
+systemctl stop com.samsung.tv.multiscreen.service && case "$(systemctl is-active com.samsung.tv.multiscreen.service)" in inactive|failed) true ;; *) echo SVC_NOT_STOPPED; exit 1 ;; esac && { pgrep -f 'bin/MultiScreen[.]dll' >/dev/null; PRC=$?; if test $PRC = 0; then app_launcher -t com.samsung.tv.multiscreen; echo TERM_RC=$?; elif test $PRC != 1; then echo PGREP_ERROR; exit 1; fi; } && { i=0; while true; do pgrep -f 'bin/MultiScreen[.]dll' >/dev/null; PRC=$?; if test $PRC = 1; then break; fi; if test $PRC != 0; then echo PGREP_ERROR; exit 1; fi; i=$((i+1)); if test $i -ge 20; then echo TERMINATE_TIMEOUT; exit 1; fi; sleep 1; done; } && case "$(systemctl is-active com.samsung.tv.multiscreen.service)" in inactive|failed) true ;; *) echo SVC_REACTIVATED; exit 1 ;; esac && echo STOPPED_OK
+case "$(systemctl is-active com.samsung.tv.multiscreen.service)" in inactive|failed) true ;; *) exit 1 ;; esac && { pgrep -f 'bin/MultiScreen[.]dll' >/dev/null; test $? = 1; } && { R=$(app_launcher -r com.samsung.tv.multiscreen); LRC=$?; echo LAUNCHER_RC=$LRC STATE=$R; case "$R" in "result: running") echo LAUNCHER_STILL_RUNNING; exit 1 ;; esac; } && echo FINAL_STOPPED_CONFIRMED

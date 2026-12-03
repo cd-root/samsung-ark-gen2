@@ -1,0 +1,20 @@
+# s-diag-wininfo v1 (OPTIONAL read-only named enlightenment_info -wininfo probe)
+# Purpose: isolated session for named -wininfo calls (-name tv-viewer-sub1/sub2 -all, -pid 240 -all)
+# that never ran in diag-win-5/6/7 because bare -wininfo hung 150s before them.
+# Why separate from s-diag-window3.txt: impl/check_report.py enforces exact command list equality,
+# every cmd exit_code==0 and timed_out==False, and errors==[] across the whole report. If any named
+# -wininfo hangs (150s arkroot abort; device lacks timeout binary), keeping them here prevents
+# poisoning diag-win3-base-1 / diag-win3-post-1 while Cmd 2 (WININFO_PRE_OK + topvwins/subsurface)
+# still lands in this session's report before any hang.
+# Read-only: zero mounts, zero writes, zero systemctl control, zero app_launcher, zero vconftool writes.
+# WARNING: enlightenment (pid 239) is a vip-process (ACTION_ON_FAILURE=reboot,
+# etc/resourced/vip-process.d/enlightenment.conf) - read-only queries only.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Markers: 1:IDENTITY_OK 2:WININFO_PRE_OK 6:DIAG_WININFO_OK.
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; for k in memory/multiscreen/state memory/multiscreen/current_configuration memory/multiscreen/topapplist memory/multiscreen/info memory/multiscreen/ui_mode memory/avoc/real_gamemode; do vconftool get "$k" 2>&1 | cut -c1-600; done; true
+pgrep -f 'bin/MultiScreen[.]dll' >/dev/null && P=$(pgrep -f 'bin/MultiScreen[.]dll' | head -1) && test -n "$P" && PL=$(pgrep -f 'bin/MultiScreen[.]dll') && test "$(printf %s "$PL" | grep -c .)" = "1" && test "$(stat -c %u /proc/$P)" = "5001" && test "$(cat /proc/$P/attr/current)" = "User::Pkg::com.samsung.tv.multiscreen" && T=$(awk '{i=index($0,") "); s=substr($0,i+2); split(s,a," "); print a[20]}' /proc/$P/stat) && test -n "$T" && echo HOSTPID=$P TICKS=$T && ps -o pid,lstart,uid,cmd -p $P | cut -c1-160 && P2=$(pgrep -f 'bin/MultiScreen[.]dll' | head -1) && test "$P2" = "$P" && T2=$(awk '{i=index($0,") "); s=substr($0,i+2); split(s,a," "); print a[20]}' /proc/$P2/stat) && test "$T2" = "$T" && echo IDENTITY_OK
+echo "=== EINFO_TOPVWINS_PRE"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1 | head -160 | cut -c1-260; echo "=== EINFO_SUBSURFACE_PRE"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -subsurface 2>&1 | head -120 | cut -c1-260; echo WININFO_PRE_OK; true
+echo "=== EINFO_WININFO_SUB1_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -wininfo -name tv-viewer-sub1 -all 2>&1 | head -120 | cut -c1-260; true
+echo "=== EINFO_WININFO_SUB2_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -wininfo -name tv-viewer-sub2 -all 2>&1 | head -120 | cut -c1-260; true
+echo "=== EINFO_WININFO_PID240_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -wininfo -pid 240 -all 2>&1 | head -160 | cut -c1-260; true
+echo DIAG_WININFO_OK

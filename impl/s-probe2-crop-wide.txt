@@ -1,0 +1,18 @@
+# s-probe2-crop-wide v2 (Step 2A: SetCropVideo wide dst=3840x1080 on Main(1) sub1 ONLY).
+# SUPERVISED LIVE TEST: OWNER WATCHING stacked dual-PC Multi View (PC1 pattern top=sub1,
+# PC2 bottom=sub2). Scope strictly restricted in code to Profile.Main (1) sub=1 ONLY;
+# sub2 is NEVER touched (untouched live control).
+# Action: reads PRE GetPictureSize/GetSize/GetSRCSize; aborts (CROP_ABORT_NO_SRC, no Set) if
+# live GetSRCSize fails or is zero; otherwise calls volatile IPC SetCropVideo(src=(0,0,srcW,srcH),
+# dst=(0,0,3840,1080)), sleeps 1s, reads POST GetSize/GetPictureSize. Zero disk/ISS writes,
+# zero SetPictureSize, zero mounts, zero daemon restarts. Revert via s-probe2-revert.txt.
+# Pinned artifacts served from impl/g4/probe/out2 on 192.0.2.20:8734 (Phase B server only;
+# never run simultaneously with impl/ JSON server):
+#   TvsProbe.dll                222876d9ee3a1ace15b685b132816baf00055a2bf85c5e53336896a0c923973f
+#   TvsProbe.runtimeconfig.json 8ebf1afc4a8bfef5f6a7995da4e039ba5be15d2700e72c19dc308c7a21c01271
+# Temp dir cleanup policy: /tmp/ark-probe2.XXXXXXXX is removed ONLY on Cmd0 success after
+# PROBE_DONE is verified (guarded by exact /tmp/ark-probe2.* prefix check).
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Gate marker: 0:PROBE_CROP_OK (Cmd1 is fail-soft context stamp ending with CONTEXT_DONE).
+D=$(mktemp -d /tmp/ark-probe2.XXXXXXXX) && test -n "$D" && curl --connect-timeout 5 --max-time 20 -fsS -o "$D/TvsProbe.dll" http://192.0.2.20:8734/TvsProbe.dll && curl --connect-timeout 5 --max-time 20 -fsS -o "$D/TvsProbe.runtimeconfig.json" http://192.0.2.20:8734/TvsProbe.runtimeconfig.json && test "$(sha256sum "$D/TvsProbe.dll" | cut -d' ' -f1)" = "222876d9ee3a1ace15b685b132816baf00055a2bf85c5e53336896a0c923973f" && test "$(sha256sum "$D/TvsProbe.runtimeconfig.json" | cut -d' ' -f1)" = "8ebf1afc4a8bfef5f6a7995da4e039ba5be15d2700e72c19dc308c7a21c01271" && { /usr/bin/dotnet "$D/TvsProbe.dll" crop 3840 1080 >"$D/out.txt" 2>&1; RC=$?; echo "PROBE_DIR=$D PROBE_RC=$RC"; head -n 200 "$D/out.txt" | cut -c1-500; test "$RC" -eq 0 && grep -q '^PROBE_DONE$' "$D/out.txt"; } && case "$D" in /tmp/ark-probe2.*) rm -rf -- "$D" ;; *) exit 1 ;; esac && echo PROBE_CROP_OK
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; for k in memory/avoc/real_gamemode memory/multiscreen/current_configuration memory/multiscreen/state; do vconftool get "$k" 2>&1 | cut -c1-600; done; echo CONTEXT_DONE

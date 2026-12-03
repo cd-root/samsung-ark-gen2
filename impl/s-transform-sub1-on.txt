@@ -1,0 +1,29 @@
+# s-transform-sub1-on v1 (gated single compositor transform A/B mutator on sub1 VD window)
+# Purpose: test whether enlightenment_info -transform can stretch sub1 VS::Subsurface (VD, pid 240)
+# from clamped 1934x1088@953,0 to full stacked pane width (~3829x1088@0..7,0 inside 3840x1088).
+# WARNING - VIP COMPOSITOR PROCESS: enlightenment is a vip-process with ACTION_ON_FAILURE=reboot
+# (pull-02 etc/resourced/vip-process.d/enlightenment.conf). This session performs AT MOST ONE
+# bounded -transform call on sub1 VS::Subsurface ONLY (sub2 untouched). Never loop/retry in-session.
+# Reversible via impl/s-transform-sub1-off.txt (enable=0, same transform id=1) or closing Multi View.
+# Usage confirmed in diag-win-1 Cmd 7:
+#   enlightenment_info -transform [windowID] [transform id] [enable] [x] [y] [scale_x(percent)] [scale_y(percent)] [degree] [background] [role(optional)]
+# Chosen args: <VD_WIN_ID> 1 1 -946 0 198 100 0 0 (transform id=1, enable=1, x=-946, y=0,
+# scale_x=198% -> 1934*1.98=3829<=3840 avoiding HWC >3840 clip, scale_y=100%, degree=0, background=0,
+# role omitted). x=-946 stays non-negative and <=3840 under BOTH surface-origin post-multiply
+# (x'=953-946=+7, right=3836) and pre-multiply T_vs*T_1 (x'=953-946*1.0074=0, right=3829).
+# Alternative origin deltas (for a separate future gate ONLY if first lands offset):
+#   Zone-origin (post x'~+941): change x from -946 to -1882.
+#   Center-pivot (post x'~-941): change x from -946 to 0.
+# Scope: zero mounts, zero persistent disk/ISS writes, zero systemctl/app_launcher calls.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Cmd 0: fail-soft context stamp (real_gamemode + current_configuration + topapplist) -> CONTEXT_DONE.
+# Cmd 1: gated awk parse of fresh -topvwins EC list for unique VS::Subsurface VD row (y==0,
+#        x==953+/-8, w==1934+/-8, h==1088+/-8); on mismatch echoes TRANSFORM_ABORT_NO_MATCH and
+#        exits 1 WITHOUT calling -transform; on match runs ONE -transform call (fail-soft after call).
+# Cmd 2: sleep 1 + post -topvwins + post -hwc_wins (fail-soft) so post rect lands in the same report.
+# Cmd 3: final marker TRANSFORM_ON_DONE.
+# Markers: 0:CONTEXT_DONE 3:TRANSFORM_ON_DONE.
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; vconftool get memory/avoc/real_gamemode 2>&1 | cut -c1-200; vconftool get memory/multiscreen/current_configuration 2>&1 | cut -c1-600; vconftool get memory/multiscreen/topapplist 2>&1 | cut -c1-600; echo CONTEXT_DONE; true
+TVSPID=$(pgrep -f 'tvs[-]daemon' 2>/dev/null | head -1); case "$TVSPID" in ""|*[!0-9]*) TVSPID=240 ;; esac; TW=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1); MATCH=$( { printf '%s' "$TW"; echo; } | awk -v tvspid="$TVSPID" '/EC list/{ec=1; next} ec && index($0,"VS::Subsurface")>0 { has_vd=0; for(i=10;i<=NF;i++) if($i=="VD") has_vd=1; if(!has_vd || $4!=tvspid || $2 !~ /^0x[0-9a-fA-F]+$/) next; if($5=="O") { w=$6+0; h=$7+0; x=$8+0; y=$9+0 } else { w=$5+0; h=$6+0; x=$7+0; y=$8+0 } if(y==0 && x>=945 && x<=961 && w>=1926 && w<=1942 && h>=1080 && h<=1096) { n++; id=$2; rect=w "x" h "@" x "," y; pid=$4 } } END { if(n==1) print id, rect, pid }' ); if test -z "$MATCH"; then echo "TRANSFORM_ABORT_NO_MATCH"; exit 1; fi; set -f; set -- $MATCH; set +f; VD_WIN_ID=$1; VD_RECT=$2; VD_PID=$3; echo "VD_WIN_ID=$VD_WIN_ID PRE_RECT=$VD_RECT PID=$VD_PID"; echo "CALLING: enlightenment_info -transform $VD_WIN_ID 1 1 -946 0 198 100 0 0"; OUT=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -transform "$VD_WIN_ID" 1 1 -946 0 198 100 0 0 2>&1); RC=$?; echo "TRANSFORM_RC=$RC"; { printf '%s' "$OUT"; echo; } | head -40 | cut -c1-240; true
+sleep 1; echo "=== POST_TOPVWINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1 | head -160 | cut -c1-260; echo "=== POST_HWC_WINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -hwc_wins 2>&1 | head -120 | cut -c1-260; true
+echo TRANSFORM_ON_DONE

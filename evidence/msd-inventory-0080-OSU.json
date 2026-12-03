@@ -1,0 +1,123 @@
+{
+ "path": "/var/tmp/samsung-ark-gen2/extract/zip/T-OSCPCWWC-0080/image/upgrade_OSU.msd",
+ "file_size": 1537134258,
+ "magic_hex": "4d5344553131",
+ "magic_ascii": "MSDU11",
+ "partitions": [
+  {
+   "id": 1001,
+   "offset": 4322,
+   "size": 1512046608,
+   "sample_entropy": 7.9998,
+   "sample_magic": "",
+   "head_hex": "29144a10196d2d157c87f5ba90de49cc0b67ae22a5b98542184a236e84918f4879cbdb72e5038ba30c6488cda0bfd1f112dafce8f4dff5ab214f9a589dbc40b8",
+   "head_ascii": ").J..m-.|.....I..g.\"...B.J#n...Hy..r.....d..............!O.X..@.",
+   "tail_hex": "41da3b60ed36e5095fd83420edeee487030fafc832b15243ea33dffec302b4eb9b4992fe257dd3f797ee17134199d0c347704d729d4ff9fa266df3ed0fb58bbe"
+  },
+  {
+   "id": 1002,
+   "offset": 1512050930,
+   "size": 11498320,
+   "sample_entropy": 7.9998,
+   "sample_magic": "",
+   "head_hex": "d0f7164b23d32c4aaf2c71c06a2d9a47e8a933b4a33f0459a1fb980bfd39743f952205b6c02907083cef3e4067b774cf62e967eebfb1072be1e0edbf0dc0020f",
+   "head_ascii": "...K#.,J.,q.j-.G..3..?.Y.....9t?.\"...)..<.>@g.t.b.g....+........",
+   "tail_hex": "755251a203eecc88702b6b52690bf4c1530372ea001a52daac08ac702f005538d0025294042148741289c1138e1f475f57bd13478701ba0d52f160cd6856c7ae"
+  },
+  {
+   "id": 1003,
+   "offset": 1523549250,
+   "size": 4186128,
+   "sample_entropy": 7.9998,
+   "sample_magic": "",
+   "head_hex": "148d7713521a4b2cd7d678100c06281e054457f239ccfda48cddbd13fc683c1fc8d5367f683fd3cdcf9382cf21eb170e1b851fa6db3603f14dc3cd176335ec53",
+   "head_ascii": "..w.R.K,..x...(..DW.9........h<...6.h?......!........6..M...c5.S",
+   "tail_hex": "6c88341cb261332b68fd311b25c269e37093f8ffa2a5557fa0555f193a27c9f66e7f099ddad6b41ff892f63772c7520f09ef91386250d432dcc45470ea5f3fdd"
+  },
+  {
+   "id": 1004,
+   "offset": 1527735378,
+   "size": 3661840,
+   "sample_entropy": 7.9998,
+   "sample_magic": "",
+   "head_hex": "20b2d30f58131c7ccd75415b8ea16bc0face229a69a2884aa1681ad6e15c394c6b4d095d3cff8f8d2ba25f27e7339368801db91ee50eb24ed46a8ccd22a08cc0",
+   "head_ascii": " ...X..|.uA[..k...\".i..J.h...\\9LkM.]<...+._'.3.h.......N.j..\"...",
+   "tail_hex": "fbe36649892e7cfefc9edb7196505970affaf97fa960aa19fd739e4cf6ba049378424f64d8671c95254e852d0e15b7c7dd05c9330261b869dc5d27f6974ffcf7"
+  },
+  {
+   "id": 1005,
+   "offset": 1531397218,
+   "size": 3137552,
+   "sample_entropy": 7.9999,
+   "sample_magic": "",
+   "head_hex": "f4acb21835382d8090b28411d2b7679c6da3d20f37b4a650f0310724f751e5f67986bb009f7121465f77664f6c2e5b65f255d26e99c4cbe9fee647b7d8cfefd1",
+   "head_ascii": "....58-.......g.m...7..P.1.$.Q..y....q!F_wfOl.[e.U.n......G.....",
+   "tail_hex": "841e71b636bb5aff49bdfd592d450cbceb5567de75387142c3e5d44526028b35d509d8b61815dbc03dd058a0035d3e9fc981c1b363a050d7d7507aa40df1bbb4"
+  },
+  {
+   "id": 1006,
+   "offset": 1534534770,
+   "size": 1564688,
+   "sample_entropy": 7.9998,
+   "sample_magic": "",
+   "head_hex": "8472f1b3382da7b98d8a3487c87e92c7f84e95a25373d71df1ca9a2a1ec5b7ddd4ea1eed820ceb21936d6e12b3ad461a09e21d3b9d182cd87cee9e5aa1c0a38d",
+   "head_ascii": ".r..8-....4..~...N..Ss.....*...........!.mn...F....;..,.|..Z....",
+   "tail_hex": "b8321f96c22b48a02ed18ef2a2a1be991c07168aa56f5ad7ad85707e562850e80042902f791b491754314a0b766b806efaa6ac120ab313eaaf9c5b5cb47b0053"
+  },
+  {
+   "id": 1007,
+   "offset": 1536099458,
+   "size": 917520,
+   "sample_entropy": 7.9998,
+   "sample_magic": "",
+   "head_hex": "ace22f3adb7f8a8cf9ccc3d5c06d718400ab26e88472f469e97a07d4c129393d9d61b6cf18ea980dd4c996b3a9ec1cafb3c50d49b647ae7651486468023abc47",
+   "head_ascii": "../:.........mq...&..r.i.z...)9=.a.................I.G.vQHdh.:.G",
+   "tail_hex": "169f86636afb511a1143c1951a4bce3988e86d241c2bedf6fc030fd6e12f884c1fb89bd9dfe5730b26942c23f219fd69a8d1253dc334d558942fc4266faaa37f"
+  },
+  {
+   "id": 1008,
+   "offset": 1537016978,
+   "size": 116240,
+   "sample_entropy": 7.9983,
+   "sample_magic": "",
+   "head_hex": "688a0acaa9ccd3a28ea3932e92a604717597387c5ec6095ac6a4464c21da979c728add8bf4bd1f92f3fe896b3139bbb904d294e9594be8fea93b2613c136c4fc",
+   "head_ascii": "h..............qu.8|^..Z..FL!...r..........k19......YK...;&..6..",
+   "tail_hex": "1bb715d2014dc2e88f97857e65270dcc95ebd30ef458e13625a2497e9db7fb5221dc079c66653804eb1f340be9ab8631d26cdfe39aac81f4a26f9a19bcee7515"
+  },
+  {
+   "id": 1009,
+   "offset": 1537133218,
+   "size": 1040,
+   "sample_entropy": 7.8172,
+   "sample_magic": "",
+   "head_hex": "f77d3beeee6688f4cbcc9ee5a9e433e328bc551e45d43486c244cc6dc88ecf3517ffd0becfe83d065ae0982aa45d5d5735b5a85ff7a2908849bc31ee2a4cfc1d",
+   "head_ascii": ".};..f........3.(.U.E.4..D.m...5......=.Z..*.]]W5.._....I.1.*L..",
+   "tail_hex": "16bc427a3d41a2f1dbe1ca80137a4ac01a8124dc9e3426e8b10c6a90028f6a0cf5a1edaf3e6da07a01828582aa8e53efd9f8113419a30dd25e3a199f1d849501",
+   "pkcs7_padding": 1
+  }
+ ],
+ "headers": [
+  {
+   "label_ascii": "T-OSCPCWWC-0080",
+   "label_hex": "542d4f534350435757432d30303830",
+   "offset": 234,
+   "size": 4088,
+   "read": 4088,
+   "salted_offset": 8,
+   "salt_hex": "c98f89ce5052b56e",
+   "ciphertext_length": 4064,
+   "ciphertext_blocks": 254.0,
+   "ciphertext_entropy": 7.9559,
+   "head_hex": "5f89ba57dd26997853616c7465645f5fc98f89ce5052b56e47e8f27bcf0fc7ce2c790fc13a66e5e59e31fb814623084ef99aa499fbb8aad5aeae0c2882c5933a81d5a3dd08a712b6232d23992b98119d81a2a28f39aaf977653cae0a2e641589",
+   "head_ascii": "_..W.&.xSalted__....PR.nG..{....,y..:f...1..F#.N...........(...:........#-#.+.......9..we<...d..",
+   "tail_hex": "a8c29fac3ad39333ae23b513157898ac1dacdd5cefe2decbd90703fe6a75699bbf2d4ddea33b4feb10c8355951c87d3c",
+   "tail_ascii": "....:..3.#...x.....\\........jui..-M..;O...5YQ.}<"
+  }
+ ],
+ "unknown_words": [
+  2102816668,
+  216,
+  0
+ ],
+ "layout": "MSDU11"
+}

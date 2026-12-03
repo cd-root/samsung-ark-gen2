@@ -1,0 +1,114 @@
+{
+ "url": "https://downloadcenter.samsung.com/content/FM/202609/20260916113443280/T-OSCPCWWC_OS_0090.zip",
+ "file_size": 3084648625,
+ "entries": [
+  {
+   "name": "T-OSCPCWWC-0080/",
+   "compressed": 0,
+   "size": 0,
+   "method": "store",
+   "crc32": "00000000",
+   "local_header_offset": 0,
+   "flags": "0x0000",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-09-16 11:29:00"
+  },
+  {
+   "name": "T-OSCPCWWC-0080/image/",
+   "compressed": 0,
+   "size": 0,
+   "method": "store",
+   "crc32": "00000000",
+   "local_header_offset": 78,
+   "flags": "0x0000",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-09-16 11:29:00"
+  },
+  {
+   "name": "T-OSCPCWWC-0080/image/info_OSU.txt",
+   "compressed": 324,
+   "size": 554,
+   "method": "deflate",
+   "crc32": "38e44337",
+   "local_header_offset": 162,
+   "flags": "0x0008",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-02-27 10:41:12"
+  },
+  {
+   "name": "T-OSCPCWWC-0080/image/upgrade_OSU.msd",
+   "compressed": 1537603108,
+   "size": 1537134258,
+   "method": "deflate",
+   "crc32": "793a7e9d",
+   "local_header_offset": 598,
+   "flags": "0x0008",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-02-27 10:41:06"
+  },
+  {
+   "name": "T-OSCPCWWC-0090/",
+   "compressed": 0,
+   "size": 0,
+   "method": "store",
+   "crc32": "00000000",
+   "local_header_offset": 1537603821,
+   "flags": "0x0000",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-09-16 11:32:32"
+  },
+  {
+   "name": "T-OSCPCWWC-0090/image/",
+   "compressed": 0,
+   "size": 0,
+   "method": "store",
+   "crc32": "00000000",
+   "local_header_offset": 1537603899,
+   "flags": "0x0000",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-09-16 11:32:44"
+  },
+  {
+   "name": "T-OSCPCWWC-0090/image/info.txt",
+   "compressed": 311,
+   "size": 519,
+   "method": "deflate",
+   "crc32": "5dbfe0f0",
+   "local_header_offset": 1537603983,
+   "flags": "0x0008",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-07-24 15:42:48"
+  },
+  {
+   "name": "T-OSCPCWWC-0090/image/upgrade.msd",
+   "compressed": 1547043143,
+   "size": 1546571410,
+   "method": "deflate",
+   "crc32": "e4232e95",
+   "local_header_offset": 1537604402,
+   "flags": "0x0008",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-07-24 15:42:42"
+  },
+  {
+   "name": "SWU_AUTO_FLAG",
+   "compressed": 3,
+   "size": 1,
+   "method": "deflate",
+   "crc32": "83dcefb7",
+   "local_header_offset": 3084647656,
+   "flags": "0x0008",
+   "made_by": 788,
+   "encrypted": false,
+   "dos_time": "2026-09-14 17:54:14"
+  }
+ ]
+}

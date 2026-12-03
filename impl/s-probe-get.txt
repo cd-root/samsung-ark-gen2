@@ -1,0 +1,16 @@
+# s-probe-get v1 (GET-ONLY managed TVService IVideoControl picture-size probe).
+# Purpose: measure cached PictureSizeType (0=P16x9 vs 15=P32x9), CheckPictureSize(P32x9),
+# and GetSize per candidate TVService handle while stacked Multi View is open.
+# Strictly read-only: zero mounts, zero /usr or /opt writes, zero systemctl, zero vconftool
+# writes, and TvsProbe.dll is compiled GET-ONLY (zero Set* calls anywhere in IL).
+# Pinned artifacts served from impl/g4/probe/out on 192.0.2.20:8734:
+#   TvsProbe.dll                95f734cd37aa091d62527853d25538a3438510c1241fb5fd304ab054a1285e1a
+#   TvsProbe.runtimeconfig.json 8ebf1afc4a8bfef5f6a7995da4e039ba5be15d2700e72c19dc308c7a21c01271
+# Temp dir cleanup policy: /tmp/ark-probe.XXXXXXXX is removed ONLY on the Cmd0 success path
+# after PROBE_DONE is verified (guarded by exact /tmp/ark-probe.* prefix check), leaving the
+# temp dir intact on any failure (curl/sha/dotnet/missing PROBE_DONE) for forensics, matching
+# stage-script precedent while keeping clean probe runs debris-free on tmpfs.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Gate marker: 0:PROBE_GET_OK (Cmd1 is fail-soft context stamp ending with CONTEXT_DONE).
+D=$(mktemp -d /tmp/ark-probe.XXXXXXXX) && test -n "$D" && curl --connect-timeout 5 --max-time 20 -fsS -o "$D/TvsProbe.dll" http://192.0.2.20:8734/TvsProbe.dll && curl --connect-timeout 5 --max-time 20 -fsS -o "$D/TvsProbe.runtimeconfig.json" http://192.0.2.20:8734/TvsProbe.runtimeconfig.json && test "$(sha256sum "$D/TvsProbe.dll" | cut -d' ' -f1)" = "95f734cd37aa091d62527853d25538a3438510c1241fb5fd304ab054a1285e1a" && test "$(sha256sum "$D/TvsProbe.runtimeconfig.json" | cut -d' ' -f1)" = "8ebf1afc4a8bfef5f6a7995da4e039ba5be15d2700e72c19dc308c7a21c01271" && { /usr/bin/dotnet "$D/TvsProbe.dll" get >"$D/out.txt" 2>&1; RC=$?; echo "PROBE_DIR=$D PROBE_RC=$RC"; head -n 200 "$D/out.txt" | cut -c1-500; test "$RC" -eq 0 && grep -q '^PROBE_DONE$' "$D/out.txt"; } && case "$D" in /tmp/ark-probe.*) rm -rf -- "$D" ;; *) exit 1 ;; esac && echo PROBE_GET_OK
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; for k in memory/avoc/real_gamemode memory/multiscreen/current_configuration memory/multiscreen/state; do vconftool get "$k" 2>&1 | cut -c1-600; done; echo CONTEXT_DONE

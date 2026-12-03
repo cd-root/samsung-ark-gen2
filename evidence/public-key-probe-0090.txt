@@ -1,0 +1,7 @@
+file: /var/tmp/samsung-ark-gen2/extract/zip/T-OSCPCWWC-0090/image/upgrade.msd
+header: T-OSCPCWWC-0090 off=0xea size=4056
+prologue (8 bytes): 221cbebac0b319fd  salt: 59e402afd1ea1456  ciphertext: 4032 bytes
+
+candidates: 22
+
+result: 0 matching key(s): []

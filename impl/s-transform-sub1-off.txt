@@ -1,0 +1,24 @@
+# s-transform-sub1-off v1 (gated single compositor transform disable/revert on sub1 VD window)
+# Purpose: cleanly disable transform id=1 on sub1 VS::Subsurface (pid 240, y near 0) after
+# impl/s-transform-sub1-on.txt, restoring stock stacked geometry (1934x1088@953,0).
+# WARNING - VIP COMPOSITOR PROCESS: enlightenment is a vip-process with ACTION_ON_FAILURE=reboot
+# (pull-02 etc/resourced/vip-process.d/enlightenment.conf). Performs AT MOST ONE bounded -transform
+# disable call on sub1 VS::Subsurface ONLY (sub2 untouched). Closing Multi View also resets volatile
+# compositor state.
+# Parse design: accepts BOTH stock and transformed sub1 geometry (no width or x constraint); matches
+# EC list VS::Subsurface row with pid==tvs-daemon(240) and y in [-16, 16] (excludes sub2 at y=1088),
+# preferring HWC_ST==VD with safe single-match fallback to non-VD VS::Subsurface if HWC demoted the
+# transformed window. Calls -transform <VD_WIN_ID> 1 0 0 0 100 100 0 0 (transform id=1, enable=0,
+# identity params for double-safety).
+# Scope: zero mounts, zero persistent disk/ISS writes, zero systemctl/app_launcher calls.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Cmd 0: fail-soft context stamp -> CONTEXT_DONE.
+# Cmd 1: gated parse + single -transform disable call (aborts TRANSFORM_OFF_ABORT_NO_MATCH, exit 1
+#        WITHOUT calling -transform if no unique match).
+# Cmd 2: sleep 1 + post -topvwins + post -hwc_wins (fail-soft).
+# Cmd 3: final marker TRANSFORM_OFF_DONE.
+# Markers: 0:CONTEXT_DONE 3:TRANSFORM_OFF_DONE.
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; vconftool get memory/avoc/real_gamemode 2>&1 | cut -c1-200; vconftool get memory/multiscreen/current_configuration 2>&1 | cut -c1-600; vconftool get memory/multiscreen/topapplist 2>&1 | cut -c1-600; echo CONTEXT_DONE; true
+TVSPID=$(pgrep -f 'tvs[-]daemon' 2>/dev/null | head -1); case "$TVSPID" in ""|*[!0-9]*) TVSPID=240 ;; esac; TW=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1); MATCH=$( { printf '%s' "$TW"; echo; } | awk -v tvspid="$TVSPID" '/EC list/{ec=1; next} ec && index($0,"VS::Subsurface")>0 { if($4!=tvspid || $2 !~ /^0x[0-9a-fA-F]+$/) next; if($5=="O") { w=$6+0; h=$7+0; x=$8+0; y=$9+0 } else { w=$5+0; h=$6+0; x=$7+0; y=$8+0 } if(y>=-16 && y<=16) { has_vd=0; for(i=10;i<=NF;i++) if($i=="VD") has_vd=1; rect=w "x" h "@" x "," y; if(has_vd) { n_vd++; id_vd=$2; rect_vd=rect; pid_vd=$4 } else { n_fb++; id_fb=$2; rect_fb=rect; pid_fb=$4 } } } END { if(n_vd==1) print id_vd, rect_vd, pid_vd, "VD"; else if(n_vd==0 && n_fb==1) print id_fb, rect_fb, pid_fb, "VS_NONVD" }' ); if test -z "$MATCH"; then echo "TRANSFORM_OFF_ABORT_NO_MATCH"; exit 1; fi; set -f; set -- $MATCH; set +f; VD_WIN_ID=$1; VD_RECT=$2; VD_PID=$3; VD_KIND=$4; echo "VD_WIN_ID=$VD_WIN_ID PRE_RECT=$VD_RECT PID=$VD_PID MATCH_KIND=$VD_KIND"; echo "CALLING: enlightenment_info -transform $VD_WIN_ID 1 0 0 0 100 100 0 0"; OUT=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -transform "$VD_WIN_ID" 1 0 0 0 100 100 0 0 2>&1); RC=$?; echo "TRANSFORM_RC=$RC"; { printf '%s' "$OUT"; echo; } | head -40 | cut -c1-240; true
+sleep 1; echo "=== POST_TOPVWINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1 | head -160 | cut -c1-260; echo "=== POST_HWC_WINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -hwc_wins 2>&1 | head -120 | cut -c1-260; true
+echo TRANSFORM_OFF_DONE

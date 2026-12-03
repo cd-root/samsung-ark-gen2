@@ -1,0 +1,15 @@
+[Main information]
+upgrade type: USB
+model string: T-OSCPCWWC-0090
+major version: 2231
+minor version: 1
+device type: Common
+build date: 2026-07-24
+release name: SWU-OU_T-OSCPCWWC-0090-02231-2026-07-24-Release
+firm code: SWU-OU_T-OSCPCWWC-0090_02231_2026-07-24
+firm version: 02231.2026-07-24
+used key type: OscarP 2025 TV rel key decrypted aes key/OscarP 2025 TV rel key private rsa key
+tool version: 1.16
+cipher suite: aes-256-cbc-sha512
+partitions: 123456789101213141518192223
+md5sum: 971276d6e996d2dad929cc14dc643483

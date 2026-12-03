@@ -1,0 +1,1144 @@
+{
+  "FullScreen": {
+    "LayoutID": "FullScreen",
+    "LegacyStyle": "FullScreen",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "DEFAULT",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 240,
+          "H": 135,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Landscape",
+        "Position": {
+          "x": 0,
+          "y": 0
+        },
+        "Size": {
+          "w": 240,
+          "h": 135
+        }
+      }
+    },
+    "ActionMap": {}
+  },
+  "L_Screen2_DEFAULT_LL": {
+    "LayoutID": "L_Screen2_DEFAULT_LL",
+    "LegacyStyle": "CPAP_MM",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "DEFAULT",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexV",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 240,
+          "H": 68,
+          "MiniMap_W": 23,
+          "MiniMap_H": 6,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 240,
+          "H": 67,
+          "MiniMap_W": 23,
+          "MiniMap_H": 6,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 0,
+          "y": 0
+        },
+        "Size": {
+          "w": 240,
+          "h": 68
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 0,
+          "y": 68
+        },
+        "Size": {
+          "w": 240,
+          "h": 67
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_DEFAULT_LL",
+      "Screen1_ToLarge": "L_Screen2_LS",
+      "Screen1_ToSmall": "L_Screen2_SL",
+      "Screen2_ToLarge": "L_Screen2_SL",
+      "Screen2_ToSmall": "L_Screen2_LS",
+      "Screen1_Rotate": "L_Screen2_DEFAULT_PL",
+      "Screen2_Rotate": "L_Screen2_DEFAULT_LP",
+      "Screen_Switch": "L_Screen2_DEFAULT",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_LLL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_LLP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_LL",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_LL",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_L",
+      "Screen2_Remove": "L_Screen1_L"
+    }
+  },
+  "L_Screen2_DEFAULT_LP": {
+    "LayoutID": "L_Screen2_DEFAULT_LP",
+    "LegacyStyle": "",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "DEFAULT",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 182,
+          "H": 103,
+          "MiniMap_W": 17,
+          "MiniMap_H": 10,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 58,
+          "H": 103,
+          "MiniMap_W": 5,
+          "MiniMap_H": 10,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 5,
+          "y": 35
+        },
+        "Size": {
+          "w": 182,
+          "h": 103
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 121,
+          "y": 35
+        },
+        "Size": {
+          "w": 58,
+          "h": 103
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_LS_LP",
+      "Screen1_ToLarge": "L_Screen2_LS",
+      "Screen1_ToSmall": "L_Screen2_SL",
+      "Screen2_ToLarge": "L_Screen2_SL",
+      "Screen2_ToSmall": "L_Screen2_LS",
+      "Screen1_Rotate": "L_Screen2_DEFAULT_PP",
+      "Screen2_Rotate": "L_Screen2_DEFAULT_LL",
+      "Screen_Switch": "L_Screen2_DEFAULT",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_LPL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_LPP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_LP",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_LP",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_P",
+      "Screen2_Remove": "L_Screen1_L"
+    }
+  },
+  "L_Screen2_DEFAULT_PL": {
+    "LayoutID": "L_Screen2_DEFAULT_PL",
+    "LegacyStyle": "",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "DEFAULT",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 58,
+          "H": 103,
+          "MiniMap_W": 5,
+          "MiniMap_H": 10,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 182,
+          "H": 103,
+          "MiniMap_W": 17,
+          "MiniMap_H": 10,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 121,
+          "y": 35
+        },
+        "Size": {
+          "w": 58,
+          "h": 103
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 5,
+          "y": 35
+        },
+        "Size": {
+          "w": 182,
+          "h": 103
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_SL_PL",
+      "Screen1_ToLarge": "L_Screen2_LS",
+      "Screen1_ToSmall": "L_Screen2_SL",
+      "Screen2_ToLarge": "L_Screen2_SL",
+      "Screen2_ToSmall": "L_Screen2_LS",
+      "Screen1_Rotate": "L_Screen2_DEFAULT_LL",
+      "Screen2_Rotate": "L_Screen2_DEFAULT_PP",
+      "Screen_Switch": "L_Screen2_DEFAULT",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_PLL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_PLP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_PL",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_PL",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_L",
+      "Screen2_Remove": "L_Screen1_P"
+    }
+  },
+  "L_Screen2_DEFAULT_PP": {
+    "LayoutID": "L_Screen2_DEFAULT_PP",
+    "LegacyStyle": "NONE",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "DEFAULT",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 76,
+          "H": 135,
+          "MiniMap_W": 7,
+          "MiniMap_H": 13,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 76,
+          "H": 135,
+          "MiniMap_W": 7,
+          "MiniMap_H": 13,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 50,
+          "y": 7
+        },
+        "Size": {
+          "w": 76,
+          "h": 135
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Medium",
+        "Position": {
+          "x": 121,
+          "y": 7
+        },
+        "Size": {
+          "w": 76,
+          "h": 135
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_DEFAULT_PP",
+      "Screen1_Rotate": "L_Screen2_SL_LP",
+      "Screen2_Rotate": "L_Screen2_LS_PL",
+      "Screen_Switch": "L_Screen2_DEFAULT",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_PPL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_PPP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_PP",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_PP",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_P",
+      "Screen2_Remove": "L_Screen1_P"
+    }
+  },
+  "L_Screen2_SL_LL": {
+    "LayoutID": "L_Screen2_SL_LL",
+    "LegacyStyle": "CPAP_SL",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "SL",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 80,
+          "H": 45,
+          "MiniMap_W": 7,
+          "MiniMap_H": 4,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 160,
+          "H": 90,
+          "MiniMap_W": 16,
+          "MiniMap_H": 9,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Small",
+        "Position": {
+          "x": 2,
+          "y": 47
+        },
+        "Size": {
+          "w": 80,
+          "h": 45
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Large",
+        "Position": {
+          "x": 77,
+          "y": 22
+        },
+        "Size": {
+          "w": 160,
+          "h": 90
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_DEFAULT_LL",
+      "Screen1_ToLarge": "L_Screen2_LS",
+      "Screen1_ToMedium": "L_Screen2_DEFAULT",
+      "Screen2_ToSmall": "L_Screen2_LS",
+      "Screen2_ToMedium": "L_Screen2_DEFAULT",
+      "Screen1_Rotate": "L_Screen2_SL_PL",
+      "Screen2_Rotate": "L_Screen2_SL_LP",
+      "Screen_Switch": "L_Screen2_LS",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_LLL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_LLP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_LL",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_LL",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_L",
+      "Screen2_Remove": "L_Screen1_L"
+    }
+  },
+  "L_Screen2_SL_LP": {
+    "LayoutID": "L_Screen2_SL_LP",
+    "LegacyStyle": "PAM_SL",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "SL",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 164,
+          "H": 93,
+          "MiniMap_W": 16,
+          "MiniMap_H": 9,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 76,
+          "H": 135,
+          "MiniMap_W": 7,
+          "MiniMap_H": 13,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Small",
+        "Position": {
+          "x": 28,
+          "y": 35
+        },
+        "Size": {
+          "w": 164,
+          "h": 93
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Large",
+        "Position": {
+          "x": 144,
+          "y": 7
+        },
+        "Size": {
+          "w": 76,
+          "h": 135
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_LS_LP",
+      "Screen1_ToLarge": "L_Screen2_LS",
+      "Screen1_ToMedium": "L_Screen2_DEFAULT",
+      "Screen2_ToSmall": "L_Screen2_LS",
+      "Screen2_ToMedium": "L_Screen2_DEFAULT",
+      "Screen1_Rotate": "L_Screen2_DEFAULT_PP",
+      "Screen2_Rotate": "L_Screen2_SL_LL",
+      "Screen_Switch": "L_Screen2_LS",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_LPL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_LPP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_LP",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_LP",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_P",
+      "Screen2_Remove": "L_Screen1_L"
+    }
+  },
+  "L_Screen2_SL_PL": {
+    "LayoutID": "L_Screen2_SL_PL",
+    "LegacyStyle": "NONE",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "SL",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 38,
+          "H": 68,
+          "MiniMap_W": 4,
+          "MiniMap_H": 8,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 202,
+          "H": 114,
+          "MiniMap_W": 19,
+          "MiniMap_H": 11,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Small",
+        "Position": {
+          "x": 2,
+          "y": 19
+        },
+        "Size": {
+          "w": 38,
+          "h": 68
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Large",
+        "Position": {
+          "x": 60,
+          "y": 17
+        },
+        "Size": {
+          "w": 202,
+          "h": 114
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_SL_PL",
+      "Screen1_ToLarge": "L_Screen2_LS",
+      "Screen1_ToMedium": "L_Screen2_DEFAULT",
+      "Screen2_ToSmall": "L_Screen2_LS",
+      "Screen2_ToMedium": "L_Screen2_DEFAULT",
+      "Screen1_Rotate": "L_Screen2_SL_LL",
+      "Screen2_Rotate": "L_Screen2_DEFAULT_PP",
+      "Screen_Switch": "L_Screen2_LS",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_PLL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_PLP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_PL",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_PL",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_L",
+      "Screen2_Remove": "L_Screen1_P"
+    }
+  },
+  "L_Screen2_LS_LL": {
+    "LayoutID": "L_Screen2_LS_LL",
+    "LegacyStyle": "CPAP_LS",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "LS",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 160,
+          "H": 90,
+          "MiniMap_W": 16,
+          "MiniMap_H": 9,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 80,
+          "H": 45,
+          "MiniMap_W": 7,
+          "MiniMap_H": 4,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Large",
+        "Position": {
+          "x": 2,
+          "y": 22
+        },
+        "Size": {
+          "w": 160,
+          "h": 90
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Small",
+        "Position": {
+          "x": 166,
+          "y": 47
+        },
+        "Size": {
+          "w": 80,
+          "h": 45
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_DEFAULT_LL",
+      "Screen1_ToSmall": "L_Screen2_SL",
+      "Screen1_ToMedium": "L_Screen2_DEFAULT",
+      "Screen2_ToLarge": "L_Screen2_SL",
+      "Screen2_ToMedium": "L_Screen2_DEFAULT",
+      "Screen1_Rotate": "L_Screen2_LS_PL",
+      "Screen2_Rotate": "L_Screen2_LS_LP",
+      "Screen_Switch": "L_Screen2_SL",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_LLL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_LLP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_LL",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_LL",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_L",
+      "Screen2_Remove": "L_Screen1_L"
+    }
+  },
+  "L_Screen2_LS_LP": {
+    "LayoutID": "L_Screen2_LS_LP",
+    "LegacyStyle": "PAM_LS",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "LS",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 202,
+          "H": 114,
+          "MiniMap_W": 19,
+          "MiniMap_H": 11,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 38,
+          "H": 68,
+          "MiniMap_W": 4,
+          "MiniMap_H": 8,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Large",
+        "Position": {
+          "x": 2,
+          "y": 17
+        },
+        "Size": {
+          "w": 202,
+          "h": 114
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Small",
+        "Position": {
+          "x": 182,
+          "y": 19
+        },
+        "Size": {
+          "w": 38,
+          "h": 68
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_LS_LP",
+      "Screen1_ToSmall": "L_Screen2_SL",
+      "Screen1_ToMedium": "L_Screen2_DEFAULT",
+      "Screen2_ToLarge": "L_Screen2_SL",
+      "Screen2_ToMedium": "L_Screen2_DEFAULT",
+      "Screen1_Rotate": "L_Screen2_DEFAULT_PP",
+      "Screen2_Rotate": "L_Screen2_LS_LL",
+      "Screen_Switch": "L_Screen2_SL",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_LPL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_LPP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_LP",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_LP",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_P",
+      "Screen2_Remove": "L_Screen1_L"
+    }
+  },
+  "L_Screen2_LS_PL": {
+    "LayoutID": "L_Screen2_LS_PL",
+    "LegacyStyle": "NONE",
+    "RotationType": "Landscape",
+    "ScreenCount": "Screen2",
+    "LayoutSizeType": "LS",
+    "Layout": {
+      "W": 240,
+      "H": 135,
+      "MiniMap_W": 26,
+      "MiniMap_H": 16,
+      "LayoutTypes": "FlexH",
+      "LayoutParam": {
+        "Align": "Center",
+        "ItemGap": 0,
+        "Padding": {
+          "Top": 0,
+          "Bottom": 0,
+          "Left": 0,
+          "Right": 0
+        }
+      },
+      "Layout": [
+        {
+          "W": 76,
+          "H": 135,
+          "MiniMap_W": 7,
+          "MiniMap_H": 13,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo1"
+        },
+        {
+          "W": 164,
+          "H": 93,
+          "MiniMap_W": 16,
+          "MiniMap_H": 9,
+          "LayoutTypes": "FlexH",
+          "LayoutParam": {
+            "Align": "Center",
+            "ItemGap": 0,
+            "Padding": {
+              "Top": 0,
+              "Bottom": 0,
+              "Left": 0,
+              "Right": 0
+            }
+          },
+          "Layout": [],
+          "Screen": "ScreenInfo2"
+        }
+      ],
+      "Screen": ""
+    },
+    "ScreenInfo": {
+      "ScreenInfo1": {
+        "ScreenRotationType": "Portrait",
+        "ScreenSizeType": "Large",
+        "Position": {
+          "x": 28,
+          "y": 7
+        },
+        "Size": {
+          "w": 76,
+          "h": 135
+        }
+      },
+      "ScreenInfo2": {
+        "ScreenRotationType": "Landscape",
+        "ScreenSizeType": "Small",
+        "Position": {
+          "x": 99,
+          "y": 35
+        },
+        "Size": {
+          "w": 164,
+          "h": 93
+        }
+      }
+    },
+    "ActionMap": {
+      "Device_Rotate": "P_Screen2_SL_PL",
+      "Screen1_ToSmall": "L_Screen2_SL",
+      "Screen1_ToMedium": "L_Screen2_DEFAULT",
+      "Screen2_ToLarge": "L_Screen2_SL",
+      "Screen2_ToMedium": "L_Screen2_DEFAULT",
+      "Screen1_Rotate": "L_Screen2_DEFAULT_LL",
+      "Screen2_Rotate": "L_Screen2_DEFAULT_PP",
+      "Screen_Switch": "L_Screen2_SL",
+      "LandScapeScreen_Add": "L_Screen3_EVEN_PLL",
+      "PortraitScreen_Add": "L_Screen3_EVEN_PLP",
+      "Screen1_ToPIP": "L_PIP_SL_TOPLEFT_PL",
+      "Screen2_ToPIP": "L_PIP_LS_TOPLEFT_PL",
+      "Screen1_ToControl": "L_CONTROL_SCREEN1_L",
+      "Screen2_ToControl": "L_CONTROL_SCREEN2_L",
+      "Screen1_Remove": "L_Screen1_L",
+      "Screen2_Remove": "L_Screen1_P"
+    }
+  }
+}

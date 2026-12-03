@@ -1,0 +1,27 @@
+# s-transform-parent-off v1 (gated single compositor transform disable/revert on sub1 parent tvvideosink-area)
+# Purpose: cleanly disable transform id=1 on sub1 tvvideosink-area (pid 240, y==0) after
+# impl/s-transform-parent-on.txt, restoring stock stacked geometry (1934x1088@953,0).
+# WARNING - VIP COMPOSITOR PROCESS: enlightenment is a vip-process with ACTION_ON_FAILURE=reboot
+# (pull-02 etc/resourced/vip-process.d/enlightenment.conf). Performs AT MOST ONE bounded -transform
+# disable call on sub1 tvvideosink-area ONLY (sub2 untouched). Closing Multi View also resets
+# volatile compositor state.
+# Parse design & idempotency rationale: matches EC list tvvideosink-area row with pid==tvs-daemon
+# (default 240), y==0, h in [1080,1096], accepting EITHER transformed parent geometry
+# (w in [3800,3860], x in [-20,20]) OR original baseline geometry (w in [1926,1942], x in [945,961]).
+# Calling -transform <PARENT_WIN_ID> 1 0 0 0 100 100 0 0 (mirrors impl/s-transform-sub1-off.txt
+# enable=0 identity params exactly: transform id=1, enable=0, x=0, y=0, scale_x=100%, scale_y=100%,
+# degree=0, background=0) is idempotent-safe when parent is already at original geometry: disabling an
+# already-disabled transform slot with identity parameters cannot introduce an unintended transform and
+# guarantees slot 1 is cleared even if a prior enable had no visible rect effect or was already reverted.
+# Scope: zero mounts, zero persistent disk/ISS writes, zero systemctl/app_launcher calls.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Cmd 0: fail-soft context stamp -> CONTEXT_DONE.
+# Cmd 1: gated parse + single -transform disable call (aborts TRANSFORM_OFF_ABORT_NO_MATCH, exit 1
+#        WITHOUT calling -transform if no unique match).
+# Cmd 2: sleep 1 + post -topvwins + post -hwc_wins + post -subsurface (fail-soft).
+# Cmd 3: final marker TRANSFORM_PARENT_OFF_DONE.
+# Markers: 0:CONTEXT_DONE 3:TRANSFORM_PARENT_OFF_DONE.
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; vconftool get memory/avoc/real_gamemode 2>&1 | cut -c1-200; vconftool get memory/multiscreen/current_configuration 2>&1 | cut -c1-600; vconftool get memory/multiscreen/topapplist 2>&1 | cut -c1-600; echo CONTEXT_DONE; true
+TVSPID=$(pgrep -f 'tvs[-]daemon' 2>/dev/null | head -1); case "$TVSPID" in ""|*[!0-9]*) TVSPID=240 ;; esac; TW=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1); MATCH=$( { printf '%s' "$TW"; echo; } | awk -v tvspid="$TVSPID" '/EC list/{ec=1; next} ec && $NF=="tvvideosink-area" { if($4!=tvspid || $2 !~ /^0x[0-9a-fA-F]+$/) next; if($5=="O") { ws=$6; hs=$7; xs=$8; ys=$9 } else { ws=$5; hs=$6; xs=$7; ys=$8 } if(ws !~ /^[0-9]+$/ || hs !~ /^[0-9]+$/ || xs !~ /^-?[0-9]+$/ || ys !~ /^-?[0-9]+$/) next; w=ws+0; h=hs+0; x=xs+0; y=ys+0; if(y==0 && h>=1080 && h<=1096) { kind=""; if(w>=3800 && w<=3860 && x>=-20 && x<=20) kind="TRANSFORMED"; else if(w>=1926 && w<=1942 && x>=945 && x<=961) kind="ORIGINAL"; if(kind!="") { n++; id=$2; rect=w "x" h "@" x "," y; pid=$4; mkind=kind } } } END { if(n==1) print id, rect, pid, mkind }' ); if test -z "$MATCH"; then echo "TRANSFORM_OFF_ABORT_NO_MATCH"; exit 1; fi; set -f; set -- $MATCH; set +f; PARENT_WIN_ID=$1; PARENT_RECT=$2; PARENT_PID=$3; PARENT_KIND=$4; echo "PARENT_WIN_ID=$PARENT_WIN_ID PRE_RECT=$PARENT_RECT PID=$PARENT_PID MATCH_KIND=$PARENT_KIND"; echo "CALLING: enlightenment_info -transform $PARENT_WIN_ID 1 0 0 0 100 100 0 0"; OUT=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -transform "$PARENT_WIN_ID" 1 0 0 0 100 100 0 0 2>&1); RC=$?; echo "TRANSFORM_RC=$RC"; { printf '%s' "$OUT"; echo; } | head -40 | cut -c1-240; true
+sleep 1; echo "=== POST_TOPVWINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1 | head -160 | cut -c1-260; echo "=== POST_HWC_WINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -hwc_wins 2>&1 | head -120 | cut -c1-260; echo "=== POST_SUBSURFACE_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -subsurface 2>&1 | head -60 | cut -c1-260; true
+echo TRANSFORM_PARENT_OFF_DONE

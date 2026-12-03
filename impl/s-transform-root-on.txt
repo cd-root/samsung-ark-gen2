@@ -1,0 +1,34 @@
+# s-transform-root-on v1 (gated single compositor transform A/B mutator on sub1 root tv-viewer-sub1)
+# Purpose: conditional follow-up ONLY if widening parent tvvideosink-area (transform-parent-1) still
+# leaves the right ~20% clip: tests widening sub1's root subsurface entry tv-viewer-sub1
+# (0x02566b08 in diag-win3-post-1) from 1934x1088@953,0 in -subsurface to ~3830x1088@0,0.
+# Precondition: stacked dual-PC Multi View OPEN; VD (transform-on-1) and parent (transform-parent-1)
+# already evaluated in diag-win3-post2; sub1 root -subsurface rect still 1934x1088@953,0.
+# WARNING - VIP COMPOSITOR PROCESS: enlightenment is a vip-process with ACTION_ON_FAILURE=reboot
+# (pull-02 etc/resourced/vip-process.d/enlightenment.conf). This session performs AT MOST ONE
+# bounded -transform call on sub1 root tv-viewer-sub1 ONLY (sub2 untouched). Never loop/retry.
+# Reversible via impl/s-transform-root-off.txt (enable=0, same transform id=1) or closing Multi View.
+# Parse design: tv-viewer-sub1's EC-list CL window in -topvwins is already 3840x1088@0,0, whereas its
+# -subsurface root entry (no Parent_ID, same hex Win_ID 0x02566b08) is 1934x1088@953,0. Also note
+# /proc/<pid>/cmdline carries org.tizen.tv-viewer-sub1 base64-encoded under __AUL_APPID__ (not plain
+# argv), so SUB1PID is resolved via the diag-win3 Cmd 3 pattern (pgrep -f 'tv[-]viewer' + xargs -0
+# cmdline + base64 -d __AUL_APPID__), then -subsurface is parsed for the unique root tv-viewer-sub1
+# row (no Parent_ID, y==0, x in [945,961], w in [1926,1942], h in [1080,1096]), and -topvwins EC list
+# is cross-checked to verify that exact Win_ID belongs to SUB1PID with Title tv-viewer-sub1 and y==0.
+# Transform-arg rationale: sub1 root's -subsurface baseline rect is 1934x1088@953,0 (identical to VD
+# and parent). Applying the same proven args (<ROOT_WIN_ID> 1 1 -946 0 198 100 0 0) yields expected
+# post -subsurface rect 3830x1088@0,0 (or 3829..3830x1088@0..7,0). Note: because the same Win_ID has
+# a 3840x1088@0,0 CL rect in EC list, inspect diag-win3-post3 immediately to confirm whether -transform
+# scales the subsurface rect, the CL rect, or both; revert via s-transform-root-off.txt if needed.
+# Scope: zero mounts, zero persistent disk/ISS writes, zero systemctl/app_launcher calls.
+# Transport constraint: strictly zero backslashes across the entire file (including comments).
+# Cmd 0: fail-soft context stamp -> CONTEXT_DONE.
+# Cmd 1: gated PID + -subsurface + EC cross-check parse -> single -transform call (on any mismatch
+#        echoes TRANSFORM_ABORT_NO_MATCH and exits 1 WITHOUT calling -transform).
+# Cmd 2: sleep 1 + post -topvwins + post -hwc_wins + post -subsurface (fail-soft).
+# Cmd 3: final marker TRANSFORM_ROOT_ON_DONE.
+# Markers: 0:CONTEXT_DONE 3:TRANSFORM_ROOT_ON_DONE.
+date; cat /proc/uptime; cat /proc/sys/kernel/random/boot_id; vconftool get memory/avoc/real_gamemode 2>&1 | cut -c1-200; vconftool get memory/multiscreen/current_configuration 2>&1 | cut -c1-600; vconftool get memory/multiscreen/topapplist 2>&1 | cut -c1-600; echo CONTEXT_DONE; true
+SUB1PID=""; N_PID=0; set -f; PIDS=$(pgrep -f 'tv[-]viewer' 2>/dev/null); for p in $PIDS; do case "$p" in ""|*[!0-9]*) continue ;; esac; v=$(xargs -0 -n1 -a "/proc/$p/cmdline" echo 2>/dev/null | awk 'f{print; exit} $0=="__AUL_APPID__"{f=1}'); if test -n "$v"; then d=$(printf '%s' "$v" | base64 -d 2>/dev/null | LC_ALL=C tr -c ' -~' ' '); case " $d " in *" org.tizen.tv-viewer-sub1 "*) SUB1PID=$p; N_PID=$((N_PID+1)) ;; esac; fi; done; set +f; if test "$N_PID" -ne 1 || test -z "$SUB1PID"; then echo "TRANSFORM_ABORT_NO_MATCH"; exit 1; fi; SS=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -subsurface 2>&1); SMATCH=$( { printf '%s' "$SS"; echo; } | awk '$2 ~ /^0x[0-9a-fA-F]+$/ && $3 !~ /^0x/ && $NF=="tv-viewer-sub1" { r=0; for(i=4;i<=NF;i++) if($i ~ /^[0-9]+[(][0-9]+[)]$/) { r=i; break } if(r<7) next; ws=$(r-4); hs=$(r-3); xs=$(r-2); ys=$(r-1); if(ws !~ /^[0-9]+$/ || hs !~ /^[0-9]+$/ || xs !~ /^-?[0-9]+$/ || ys !~ /^-?[0-9]+$/) next; w=ws+0; h=hs+0; x=xs+0; y=ys+0; if(y==0 && x>=945 && x<=961 && w>=1926 && w<=1942 && h>=1080 && h<=1096) { n++; id=$2; rect=w "x" h "@" x "," y } } END { if(n==1) print id, rect }' ); if test -z "$SMATCH"; then echo "TRANSFORM_ABORT_NO_MATCH"; exit 1; fi; set -f; set -- $SMATCH; set +f; ROOT_WIN_ID=$1; ROOT_SUB_RECT=$2; TW=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1); ECMATCH=$( { printf '%s' "$TW"; echo; } | awk -v rid="$ROOT_WIN_ID" -v spid="$SUB1PID" '/EC list/{ec=1; next} ec && $2==rid && $4==spid && $NF=="tv-viewer-sub1" { if($5=="O") { ws=$6; hs=$7; xs=$8; ys=$9 } else { ws=$5; hs=$6; xs=$7; ys=$8 } if(ws !~ /^[0-9]+$/ || hs !~ /^[0-9]+$/ || xs !~ /^-?[0-9]+$/ || ys !~ /^-?[0-9]+$/) next; w=ws+0; h=hs+0; x=xs+0; y=ys+0; if(y==0) { n++; rect=w "x" h "@" x "," y } } END { if(n==1) print rect }' ); if test -z "$ECMATCH"; then echo "TRANSFORM_ABORT_NO_MATCH"; exit 1; fi; echo "ROOT_WIN_ID=$ROOT_WIN_ID SUB_PRE_RECT=$ROOT_SUB_RECT EC_PRE_RECT=$ECMATCH PID=$SUB1PID"; echo "CALLING: enlightenment_info -transform $ROOT_WIN_ID 1 1 -946 0 198 100 0 0"; OUT=$(env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -transform "$ROOT_WIN_ID" 1 1 -946 0 198 100 0 0 2>&1); RC=$?; echo "TRANSFORM_RC=$RC"; { printf '%s' "$OUT"; echo; } | head -40 | cut -c1-240; true
+sleep 1; echo "=== POST_TOPVWINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -topvwins 2>&1 | head -160 | cut -c1-260; echo "=== POST_HWC_WINS_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -hwc_wins 2>&1 | head -120 | cut -c1-260; echo "=== POST_SUBSURFACE_RUN"; env XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 enlightenment_info -subsurface 2>&1 | head -60 | cut -c1-260; true
+echo TRANSFORM_ROOT_ON_DONE

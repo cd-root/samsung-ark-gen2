@@ -1,0 +1,17 @@
+[Main information]
+upgrade type: USB
+os upgrade: _OSU
+model string: T-OSCPCWWC-0080
+major version: 6500
+minor version: 00
+device type: Retail
+base versions: 0000.00
+build date: 2026-02-27
+release name: SWU-OU_T-OSCPCWWC-0080-06500-2026-02-27-Release
+firm code: SWU-OU_T-OSCPCWWC-0080_06500_2026-02-27
+firm version: 06500.2026-02-27
+used key type: oscarp 2024 rel key decrypted aes key/oscarp 2024 rel key private rsa key
+tool version: 1.16
+cipher suite: aes-256-cbc-sha512
+partitions: 123456789101213141518192223
+md5sum: cd0a8dda52400a5b7a073067699edffc

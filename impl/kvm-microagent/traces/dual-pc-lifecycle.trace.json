@@ -1,0 +1,175 @@
+{
+  "description": "Synthetic Ark Gen 2 dual-PC lifecycle trace exercising BIOS, transient flicker, 3840x1080, 2560x1080, 1920x1080, 1920x540, 3840x2160, manual override + cooldown, Control Mode guard, single-PC sleep, both-PC sleep, and wake recovery.",
+  "initial_monitor_state": {
+    "multiview_on": true,
+    "layout_id": "L_Screen2_DEFAULT_LL",
+    "slots": ["DisplayPort", "HDMI2"],
+    "focused_screen": "Screen1",
+    "control_mode_active": false,
+    "single_input_source": "",
+    "usb_upstream": 1,
+    "stacked_overlay_active": true,
+    "usb_vconf": {
+      "db/menu/connection/external_device_manager/usb_source_setup": 0,
+      "db/smartmonitor/menu/usb_hub1_connection": 20,
+      "db/smartmonitor/menu/usb_hub2_connection": 1,
+      "db/smartmonitor/menu/usb_hub3_connection": 2,
+      "db/smartmonitor/menu/usb_hub4_connection": 0,
+      "memory/sysman/usb_upstream1": 1,
+      "memory/sysman/usb_upstream2": 0,
+      "memory/sysman/usb_upstream3": 1,
+      "memory/sysman/usb_upstream4": 0,
+      "db/source-list/dp1-pcmode": 1,
+      "db/source-list/hdmi2-pcmode": 1
+    }
+  },
+  "events": [
+    {
+      "timestamp_ms": 0,
+      "label": "Startup baseline: PC1 3840x1080@120 + PC2 3840x1080@60 (already stacked -> no-op + scaler clamp advisory)",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 3840, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 2000,
+      "label": "PC1 GPU mode-switch transient (SourceState.Setting + sync_lock=false -> ignored/held)",
+      "timings": {
+        "DisplayPort": { "signal_state": "setting", "width": 0, "height": 0, "refresh_hz": 0, "sync_lock": false, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 3840, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 2600,
+      "label": "PC1 switches to 3840x2160@60 + PC2 switches to 1920x1080@60 (start debounce)",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 2160, "refresh_hz": 60, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 4200,
+      "label": "Settled >1500ms: PC1 4K + PC2 1080p -> PiP (L_PIP_LS_TOPRIGHT_LL)",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 2160, "refresh_hz": 60, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 6000,
+      "label": "User manually switches layout via Ark Dial to L_Screen2_SL_LL -> manual override cooldown starts",
+      "monitor_override": {
+        "layout_id": "L_Screen2_SL_LL",
+        "focused_screen": "Screen2",
+        "usb_upstream": 3
+      },
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 2160, "refresh_hz": 60, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 15000,
+      "label": "Still inside 30s manual cooldown -> suppressed (never fights user)",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 2160, "refresh_hz": 60, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 37000,
+      "label": "Cooldown expired, user enters active Control Mode on Screen2 as timings change -> debouncing",
+      "monitor_override": {
+        "control_mode_active": true
+      },
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 2560, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 38600,
+      "label": "Timings settled >1500ms while Control Mode still active -> suppressed_control_mode",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 2560, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 39000,
+      "label": "User exits Control Mode; PC1 1920x1080 + PC2 2560x1080 (21:9) settled -> swap PC2 to Screen1 + USB HUB3",
+      "monitor_override": {
+        "control_mode_active": false
+      },
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 2560, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 42000,
+      "label": "PC2 reboots into BIOS (1024x768) while PC1 is 1920x540 (half 32:9) -> debounce start",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 1920, "height": 540, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1024, "height": 768, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 44000,
+      "label": "PC2 BIOS settled -> keep PC2 visible & USB attached on HUB3",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 1920, "height": 540, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1024, "height": 768, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 50000,
+      "label": "PC2 goes to sleep (no_signal starts 4000ms debounce)",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "no_signal", "width": 0, "height": 0, "refresh_hz": 0, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 54500,
+      "label": "PC2 sleep settled >4000ms -> exit Multi View to native single DisplayPort + USB HUB1",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "no_signal", "width": 0, "height": 0, "refresh_hz": 0, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 60000,
+      "label": "Both PCs sleep (PC1 no_signal debounce start)",
+      "timings": {
+        "DisplayPort": { "signal_state": "no_signal", "width": 0, "height": 0, "refresh_hz": 0, "sub_id": 1 },
+        "HDMI2": { "signal_state": "no_signal", "width": 0, "height": 0, "refresh_hz": 0, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 65000,
+      "label": "Both PCs no_signal settled -> suppress all actions so Ark 10s DPMS standby works cleanly",
+      "timings": {
+        "DisplayPort": { "signal_state": "no_signal", "width": 0, "height": 0, "refresh_hz": 0, "sub_id": 1 },
+        "HDMI2": { "signal_state": "no_signal", "width": 0, "height": 0, "refresh_hz": 0, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 72000,
+      "label": "Both PCs wake (3840x1080 + 1920x1080 -> debounce start)",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    },
+    {
+      "timestamp_ms": 74000,
+      "label": "Wake settled -> ExternalLaunch Multi View with DisplayPort Screen1 + HDMI2 Screen2 + USB HUB1",
+      "timings": {
+        "DisplayPort": { "signal_state": "signal_ok", "width": 3840, "height": 1080, "refresh_hz": 120, "sub_id": 1 },
+        "HDMI2": { "signal_state": "signal_ok", "width": 1920, "height": 1080, "refresh_hz": 60, "sub_id": 2 }
+      }
+    }
+  ]
+}

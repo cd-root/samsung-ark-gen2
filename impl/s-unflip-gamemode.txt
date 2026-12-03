@@ -1,0 +1,15 @@
+# s-unflip-gamemode v1 (gated volatile-key A/B restore: memory/avoc/real_gamemode -> 0)
+# Purpose: supervised rollback/reversibility proof for stacked Multi-View A/B test,
+# restoring memory/avoc/real_gamemode to 0 after impl/s-flip-gamemode.txt.
+# Scope: ONLY mutating device action is the single vconftool set in Cmd 1.
+# Zero mounts, zero systemctl/app_launcher actions, zero persistent DB writes.
+# Rollback: memory/* vconf keys are volatile RAM; closing/reopening Multi View
+# or source transitions also let avocd recompute the key.
+# Transport constraint: session transport doubles backslashes before device /bin/sh -
+# every line in this entire file (including comments) is strictly backslash-free.
+# Cmd 0: fail-soft pre-read of key and multiscreen configuration.
+# Cmd 1: GATED set to 0, sleep 2, readback exact match -> UNFLIP_OK (else exit 1).
+# Cmd 2: fail-soft stickiness check after sleep 5 -> UNFLIP_STICK_CHECK.
+date; vconftool get memory/avoc/real_gamemode 2>&1 | cut -c1-200; vconftool get memory/multiscreen/current_configuration 2>&1 | cut -c1-400; echo PRE_READ_DONE
+vconftool set -f -t int memory/avoc/real_gamemode 0 && sleep 2 && R=$(vconftool get memory/avoc/real_gamemode 2>&1) && echo "READBACK=$R" && case "$R" in 'memory/avoc/real_gamemode, value = 0 (Int32)') echo UNFLIP_OK ;; *) echo "UNFLIP_READBACK_MISMATCH: $R"; exit 1 ;; esac
+sleep 5; vconftool get memory/avoc/real_gamemode 2>&1 | cut -c1-200; echo UNFLIP_STICK_CHECK
